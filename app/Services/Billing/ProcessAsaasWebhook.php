@@ -30,8 +30,7 @@ class ProcessAsaasWebhook
 
     public function __construct(
         private readonly ActivateSubscription $activateSubscription,
-    ) {
-    }
+    ) {}
 
     public function handle(array $payload): WebhookEvent
     {

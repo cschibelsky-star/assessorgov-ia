@@ -12,14 +12,21 @@ class Subscription extends Model
     use HasFactory, HasUuids;
 
     public const BILLING_PENDING = 'pending';
+
     public const BILLING_ACTIVE = 'active';
+
     public const BILLING_PAST_DUE = 'past_due';
+
     public const BILLING_SUSPENDED = 'suspended';
+
     public const BILLING_CANCELLED = 'cancelled';
 
     public const OPERATIONAL_NORMAL = 'normal';
+
     public const OPERATIONAL_GRACE = 'grace';
+
     public const OPERATIONAL_RESTRICTED = 'restricted';
+
     public const OPERATIONAL_PRESERVATION = 'preservation';
 
     protected $fillable = [

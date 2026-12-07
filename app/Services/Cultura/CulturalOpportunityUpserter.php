@@ -9,8 +9,7 @@ class CulturalOpportunityUpserter
 {
     public function __construct(
         private readonly CulturalOpportunityNormalizer $normalizer,
-    ) {
-    }
+    ) {}
 
     public function upsert(CulturalSource $source, array $raw): CulturalOpportunity
     {

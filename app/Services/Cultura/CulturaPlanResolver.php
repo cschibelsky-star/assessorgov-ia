@@ -32,7 +32,7 @@ class CulturaPlanResolver
     {
         return [
             'slug' => $slug,
-            'limits' => config('assessorgov_cultura.plans.' . $slug, []),
+            'limits' => config('assessorgov_cultura.plans.'.$slug, []),
             'subscription' => $subscription,
         ];
     }

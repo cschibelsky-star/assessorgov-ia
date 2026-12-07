@@ -10,12 +10,11 @@ use InvalidArgumentException;
 class CulturalOpportunityIngestor
 {
     public function __construct(private readonly CulturalOpportunityNormalizer $normalizer)
-    {
-    }
+    {}
 
     public function ingest(CulturalSource $source, array $items): array
     {
-        if (!$source->enabled) {
+        if (! $source->enabled) {
             throw new InvalidArgumentException("Cultural source {$source->key} is disabled.");
         }
 
@@ -27,6 +26,7 @@ class CulturalOpportunityIngestor
 
                 if ($normalized['title'] === '' || $normalized['source_url'] === '') {
                     $stats['rejected']++;
+
                     continue;
                 }
 
@@ -35,7 +35,7 @@ class CulturalOpportunityIngestor
                     'external_id' => $normalized['external_id'],
                 ]);
 
-                $wasNew = !$opportunity->exists;
+                $wasNew = ! $opportunity->exists;
                 $opportunity->fill($normalized);
                 $opportunity->save();
 

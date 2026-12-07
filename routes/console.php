@@ -35,6 +35,7 @@ Artisan::command('cultura:fetch-sources {--source=}', function () {
 
     if ($sources->isEmpty()) {
         $this->warn('No enabled cultural sources matched.');
+
         return 1;
     }
 
@@ -62,8 +63,10 @@ Artisan::command('cultura:import {--source=}', function () {
     }
 
     $sources = $query->get();
+
     if ($sources->isEmpty()) {
         $this->warn('No enabled cultural sources matched.');
+
         return 1;
     }
 

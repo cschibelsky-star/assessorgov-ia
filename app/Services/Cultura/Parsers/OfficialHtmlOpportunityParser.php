@@ -20,7 +20,7 @@ class OfficialHtmlOpportunityParser implements CulturalSourceParser
             return [];
         }
 
-        $dom = new DOMDocument();
+        $dom = new DOMDocument;
         $previous = libxml_use_internal_errors(true);
         $loaded = $dom->loadHTML($body, LIBXML_NOWARNING | LIBXML_NOERROR);
         libxml_clear_errors();
@@ -47,6 +47,7 @@ class OfficialHtmlOpportunityParser implements CulturalSourceParser
             }
 
             $url = $this->absoluteUrl($source->url, $href);
+
             if ($url === null) {
                 continue;
             }
@@ -75,6 +76,7 @@ class OfficialHtmlOpportunityParser implements CulturalSourceParser
         }
 
         $haystack = Str::lower($title.' '.$href);
+
         foreach (['edital', 'chamamento', 'premio', 'prêmio', 'fomento', 'proac', 'pnab', 'cultura viva', 'credenciamento'] as $needle) {
             if (Str::contains($haystack, $needle)) {
                 return true;
@@ -87,6 +89,7 @@ class OfficialHtmlOpportunityParser implements CulturalSourceParser
     private function detectType(string $title): ?string
     {
         $value = Str::lower($title);
+
         foreach (['edital', 'chamamento', 'credenciamento', 'premio', 'prêmio'] as $type) {
             if (Str::contains($value, $type)) {
                 return $type === 'prêmio' ? 'premio' : $type;
@@ -107,6 +110,7 @@ class OfficialHtmlOpportunityParser implements CulturalSourceParser
         }
 
         $parts = parse_url($base);
+
         if (! isset($parts['scheme'], $parts['host'])) {
             return null;
         }
@@ -116,6 +120,7 @@ class OfficialHtmlOpportunityParser implements CulturalSourceParser
         }
 
         $origin = $parts['scheme'].'://'.$parts['host'].(isset($parts['port']) ? ':'.$parts['port'] : '');
+
         if (Str::startsWith($href, '/')) {
             return $origin.$href;
         }
