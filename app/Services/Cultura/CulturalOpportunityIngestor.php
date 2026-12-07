@@ -9,8 +9,7 @@ use InvalidArgumentException;
 
 class CulturalOpportunityIngestor
 {
-    public function __construct(private readonly CulturalOpportunityNormalizer $normalizer)
-    {}
+    public function __construct(private readonly CulturalOpportunityNormalizer $normalizer) {}
 
     public function ingest(CulturalSource $source, array $items): array
     {
